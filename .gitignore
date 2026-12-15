@@ -1,0 +1,17 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+
+# 环境变量和本地数据库
+.env
+*.db
+*.sqlite3
+
+# IDE 与系统文件
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
