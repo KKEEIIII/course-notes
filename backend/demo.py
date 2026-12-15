@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from app.models import Note
+from app.storage import load_notes, save_notes
 
 
 def show_note(note: Note) -> None:
@@ -9,11 +12,28 @@ def show_note(note: Note) -> None:
 
 
 if __name__ == "__main__":
-    note = Note(
-        id=1,
-        title="Python 类型标注",
-        content="给函数参数和返回值写上类型，方便阅读和检查。",
-        tags=["Python", "基础"],
-    )
-    print(note)
-    show_note(note)
+    data_file = Path("notes.json")
+
+    try:
+        notes = load_notes(data_file)
+    except ValueError as exc:
+        print(f"读取失败：{exc}")
+        notes = []
+
+    print(f"读取到 {len(notes)} 条笔记")
+
+    if not notes:
+        notes.append(
+            Note(
+                id=1,
+                title="Python 类型标注",
+                content="给函数参数和返回值写上类型，方便阅读和检查。",
+                tags=["Python", "基础"],
+            )
+        )
+        save_notes(data_file, notes)
+        print(f"没有数据，已写入 {data_file}")
+
+    notes = load_notes(data_file)
+    for note in notes:
+        show_note(note)
